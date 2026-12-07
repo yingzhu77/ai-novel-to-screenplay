@@ -2,14 +2,20 @@
  * Prompt A/B 测试脚本
  * 比较不同 Prompt 版本的转换质量
  *
- * 运行: npx tsx scripts/prompt-ab-test.ts
+ * 仅在显式配置 SCREENPLAY_BENCHMARK_* 环境变量后手动运行。
  */
 
 import OpenAI from "openai";
 
-const API_KEY = "sk-c64d57d70faaf223d824735aab08da1da841e0d9bb5fd231110e8def0f1d349d";
-const BASE_URL = "https://openai.qiniu.com/v1";
-const MODEL = "deepseek/deepseek-v4-flash";
+function requireConfig(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) throw new Error(`Set ${name} to run this optional benchmark.`);
+  return value;
+}
+
+const API_KEY = requireConfig("SCREENPLAY_BENCHMARK_API_KEY");
+const BASE_URL = requireConfig("SCREENPLAY_BENCHMARK_BASE_URL");
+const MODEL = requireConfig("SCREENPLAY_BENCHMARK_MODEL");
 
 const TEST_CHAPTER = `第一章 初入江湖
 
